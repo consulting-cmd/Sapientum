@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Leadership Blind Spots Assessment | Nakel Nikiema</title>
+<meta name="description" content="A 20-question assessment revealing your leadership blind spots across self-awareness, emotional regulation, empathy, and delegation." />
+<meta name="robots" content="noindex" />
+<style>
+  :root {
+    color-scheme: light;
+    --page-bg: #f9f9f7;
+    --surface: #fcfcfb;
+    --surface-2: #ffffff;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --border: rgba(11,11,11,0.10);
+    --gridline: #e1e0d9;
+    --baseline: #c3c2b7;
+    --accent: #d9642f;
+    --accent-hover: #c1541f;
+    --accent-ink: #fffaf5;
+    --data-blue: #2a78d6;
+    --data-blue-wash: rgba(42,120,214,0.12);
+    --status-good: #0ca30c;
+    --status-warning: #c98200;
+    --status-critical: #d03b3b;
+    --focus-ring: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page-bg: #0d0d0d;
+      --surface: #1a1a19;
+      --surface-2: #212120;
+      --text-primary: #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted: #92918a;
+      --border: rgba(255,255,255,0.12);
+      --gridline: #2c2c2a;
+      --baseline: #3a3a37;
+      --accent: #e07a45;
+      --accent-hover: #ec8b57;
+      --accent-ink: #1a1005;
+      --data-blue: #3987e5;
+      --data-blue-wash: rgba(57,135,229,0.18);
+      --status-good: #26c26a;
+      --status-warning: #f0a93a;
+      --status-critical: #e66767;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #0d0d0d;
+    --surface: #1a1a19;
+    --surface-2: #212120;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #92918a;
+    --border: rgba(255,255,255,0.12);
+    --gridline: #2c2c2a;
+    --baseline: #3a3a37;
+    --accent: #e07a45;
+    --accent-hover: #ec8b57;
+    --accent-ink: #1a1005;
+    --data-blue: #3987e5;
+    --data-blue-wash: rgba(57,135,229,0.18);
+    --status-good: #26c26a;
+    --status-warning: #f0a93a;
+    --status-critical: #e66767;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--page-bg);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { min-height: 100%; overflow-x: hidden; }
+  button { font-family: inherit; }
+  .app {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+  }
+  .brand {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .brand .mark {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+  .brand .tagline {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+  h1 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 19px;
+    line-height: 1.35;
+    margin: 0 0 10px;
+  }
+  p { line-height: 1.6; color: var(--text-secondary); margin: 0 0 14px; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .center { text-align: center; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 13px 22px; border-radius: 10px; border: none;
+    font-size: 15.5px; font-weight: 600; cursor: pointer;
+    transition: background-color .15s ease, transform .05s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); width: 100%; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--surface-2); }
+  .btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 18px; }
+  .progress-track {
+    height: 6px; background: var(--gridline); border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent); border-radius: 999px;
+    transition: width .3s ease;
+  }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12.5px; color: var(--text-muted); margin-top: 7px;
+  }
+
+  /* Question */
+  .q-dim-tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--data-blue); margin-bottom: 10px;
+  }
+  .q-text { font-size: 20px; font-weight: 600; color: var(--text-primary); line-height: 1.4; margin-bottom: 22px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    font-size: 15px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    transition: border-color .12s ease, background-color .12s ease;
+  }
+  .option:hover { border-color: var(--data-blue); }
+  .option:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .option .dot {
+    width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--baseline);
+    flex: none;
+  }
+  .option.selected { border-color: var(--data-blue); background: var(--data-blue-wash); }
+  .option.selected .dot { border-color: var(--data-blue); background: var(--data-blue); }
+  .nav-row { display: flex; gap: 10px; margin-top: 22px; }
+  .nav-row .btn-ghost { flex: none; }
+
+  /* Lead form */
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary); }
+  .field input {
+    width: 100%; padding: 12px 14px; border-radius: 9px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text-primary); font-size: 15px;
+  }
+  .field input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+  .field .err { color: var(--status-critical); font-size: 12.5px; margin-top: 5px; display: none; }
+  .field.invalid input { border-color: var(--status-critical); }
+  .field.invalid .err { display: block; }
+
+  /* Results */
+  .hero-score { font-size: 56px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin: 6px 0 4px; }
+  .tier-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.03em;
+    padding: 5px 11px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .tier-badge .swatch { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .section-title { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 30px 0 12px; }
+  .charts-row { display: flex; flex-direction: column; gap: 22px; margin: 4px 0 8px; }
+  .chart-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 14px 8px; }
+  .chart-box .chart-title { font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; padding: 0 4px;}
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .bar-tip { font-weight: 700; }
+  .bar-value-fig { font-variant-numeric: proportional-nums; }
+
+  .dim-block { border-top: 1px solid var(--border); padding: 20px 0; }
+  .dim-block:first-of-type { border-top: none; }
+  .dim-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .dim-head h2 { margin: 0; }
+  .dim-score { font-size: 15px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+
+  .cta-block { margin-top: 30px; text-align: center; }
+  .cta-block p { margin-bottom: 16px; }
+
+  .foot-note { margin-top: 22px; text-align: center; }
+
+  @media print {
+    .no-print { display: none !important; }
+    .app { max-width: 100%; }
+    .card { border: none; }
+  }
+</style>
+</head>
+<body>
+<div id="root" class="app"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+   * CONFIG — edit these to customize/deploy
+   * ========================================================== */
+  var BRAND_NAME = "NAKEL NIKIEMA";
+  var TAGLINE = "Chaos to Clarity Leadership Coaching";
+  var CTA_URL = "https://nakelnikiema.com/clarity-call"; // update to real booking link
+  var LEAD_WEBHOOK_URL = ""; // optional: POST endpoint (Zapier/Make/CRM) to receive leads
+  var STORAGE_KEY = "nn_blind_spots_leads";
+
+  /* ============================================================
+   * CONTENT — dimensions, questions, scoring copy
+   * ========================================================== */
+  var DIMENSIONS = [
+    { key: "SA", name: "Self-Awareness", sub: "Do you see your own impact?" },
+    { key: "ER", name: "Emotional Regulation", sub: "How you hold up under pressure" },
+    { key: "EL", name: "Empathy & Listening", sub: "How you read and hear others" },
+    { key: "DT", name: "Delegation & Trust", sub: "Whether you carry it all alone" }
+  ];
+
+  var QUESTIONS = [
+    { dim: "SA", reverse: false, text: "I actively seek feedback about my blind spots, even when it's uncomfortable to hear." },
+    { dim: "ER", reverse: false, text: "When I'm under real pressure, I can still think clearly and respond rather than react." },
+    { dim: "EL", reverse: false, text: "When someone on my team is struggling, I usually notice before they say anything." },
+    { dim: "DT", reverse: false, text: "I regularly hand off meaningful, high-visibility work to others — not just the tasks I don't want." },
+
+    { dim: "SA", reverse: false, text: "I can pinpoint how my mood or stress shows up to the people I lead." },
+    { dim: "ER", reverse: false, text: "I notice when I'm becoming irritated or anxious before it spills into how I treat others." },
+    { dim: "EL", reverse: false, text: "I ask questions to understand someone's perspective before offering my own." },
+    { dim: "DT", reverse: false, text: "I trust my team to make good decisions without me checking in constantly." },
+
+    { dim: "SA", reverse: false, text: "When something goes wrong on my team, I first look at my own contribution before anyone else's." },
+    { dim: "ER", reverse: false, text: "I have healthy ways to reset after a stressful moment instead of carrying it into the next conversation." },
+    { dim: "EL", reverse: false, text: "I can accurately describe how a recent decision of mine landed emotionally with my team." },
+    { dim: "DT", reverse: false, text: "I can take a real vacation without being pulled back into the details." },
+
+    { dim: "SA", reverse: true,  text: "I'm certain my team sees me the same way I see myself." },
+    { dim: "ER", reverse: true,  text: "When I'm frustrated or stressed, it's obvious to everyone in the room." },
+    { dim: "EL", reverse: true,  text: "In conversations, I'm often thinking about what I'll say next rather than fully listening." },
+    { dim: "DT", reverse: true,  text: "I feel like things fall apart if I'm not the one handling them." },
+
+    { dim: "SA", reverse: true,  text: "I rarely need to double-check how my decisions made others feel, because I usually already know." },
+    { dim: "ER", reverse: true,  text: "People around me have learned to tread carefully depending on my mood that day." },
+    { dim: "EL", reverse: true,  text: "I find it hard to relate to team members whose working style is very different from mine." },
+    { dim: "DT", reverse: true,  text: "I often redo or heavily edit others' work because it's \"faster to just do it myself.\"" }
+  ];
+
+  var SCALE = [
+    { v: 1, label: "Strongly Disagree" },
+    { v: 2, label: "Disagree" },
+    { v: 3, label: "Neutral" },
+    { v: 4, label: "Agree" },
+    { v: 5, label: "Strongly Agree" }
+  ];
+
+  var TIER_META = {
+    strong:     { label: "Strong",      color: "var(--status-good)" },
+    developing: { label: "Developing",  color: "var(--status-warning)" },
+    blindspot:  { label: "Blind Spot",  color: "var(--status-critical)" }
+  };
+
+  function tierFor(score) {
+    if (score >= 75) return "strong";
+    if (score >= 45) return "developing";
+    return "blindspot";
+  }
+
+  var RESULT_COPY = {
+    SA: {
+      strong: "You see yourself clearly — including the parts that aren't flattering. That's rarer than it sounds. Most leaders either over-trust their own read of a room or brace for feedback like it's an attack; you do neither. The quiet confidence you lead with isn't an accident, it's built on actually knowing your impact instead of assuming it. Keep protecting the habits that got you here, because self-awareness isn't a trait you earn once — it's a practice you keep choosing.",
+      developing: "You catch yourself sometimes — after the meeting, in the car, at 11pm — replaying a moment and thinking, “that landed differently than I meant.” That instinct is real self-awareness; it's just arriving a beat too late to change the outcome in the moment. The gap isn't in your intentions, it's in the feedback loop — you're likely getting the polite version of the truth, not the honest one, and some part of you already suspects it. Closing this isn't about trying harder to notice; it's about building faster, more honest signals so you're not always finding out after the fact.",
+      blindspot: "Here's the uncomfortable truth: the way you experience yourself as a leader and the way your team experiences you have probably drifted apart, and no one is telling you. That's not a character flaw — it's what happens when you're moving fast, carrying pressure, and the people around you have learned that honest feedback doesn't feel safe. The feeling underneath this score isn't arrogance; it's more likely exhaustion, or a sense that you're doing your best and don't understand why it doesn't always land that way. Start with curiosity, not self-criticism: ask one trusted person one specific question this week, and really sit with the answer."
+    },
+    ER: {
+      strong: "You've built a nervous system that can hold pressure without leaking it onto everyone around you. That's not the same as not feeling stress — you feel it, you just don't let it drive. People around you probably feel a kind of safety they might not even name: they know which version of you they're going to get on a hard day. That steadiness is one of the most valuable things you offer as a leader, and it's worth protecting, especially when the pressure is highest and the temptation to let it slip is strongest.",
+      developing: "You're managing your reactions most of the time — but not all of the time, and you already know exactly which moments those are. Maybe it's a particular kind of feedback, a specific person, or just the fifth fire of a long day. The feeling here probably isn't out-of-control; it's more like a low hum of always being slightly braced, working to keep the lid on. That effort is admirable, but it's unsustainable long-term if it depends purely on willpower. What helps isn't more self-control — it's an earlier warning system, so you catch the shift before it surfaces, not while it's already showing.",
+      blindspot: "Your team has almost certainly learned to read your moods before they read your words — and to manage you accordingly. That's not a judgment, it's just what happens under sustained pressure without enough recovery. The feeling driving this is probably less “anger” and more a kind of depletion: too much coming in, not enough space to process it before the next thing lands on you. The cost isn't only to you — it's how much your team quietly edits themselves around you, which shrinks what they're willing to bring you. This is fixable, but it starts with treating your own regulation as part of the job, not a personal failing to white-knuckle through alone."
+    },
+    EL: {
+      strong: "People feel heard by you — really heard, not just politely acknowledged. You pick up on what's underneath the words, and you let that shape how you respond. This is a skill, not a personality trait, and you've clearly built it deliberately. It's probably also why people bring you problems early, before they've calcified into crises, because they trust you'll actually take in what they're saying. Keep making space for this as things get busier — it's the first thing pressure tends to erode.",
+      developing: "You care about your people — that's not in question. But somewhere between caring and being fully present, some signal is getting lost. Maybe you're listening for the problem to solve rather than the feeling underneath it. Maybe you're already three steps into a response before someone's finished talking. The feeling here is likely good intentions running into limited bandwidth: you want to be present, but the pace of the job keeps pulling your attention forward. Slowing down in the first thirty seconds of a hard conversation, before you start problem-solving, closes more of this gap than it seems like it should.",
+      blindspot: "There's a real chance people have quietly stopped bringing you the full picture — not because they doubt your intentions, but because past experience taught them it doesn't change how you respond. That's hard to sit with, and the instinct might be to feel defensive or unseen yourself. But underneath a low empathy score is rarely coldness; it's more often a leader so focused on outcomes and speed that listening started to feel like a luxury the schedule couldn't afford. The good news: this is one of the most trainable dimensions here. It starts with one habit — ask one more question before you respond, every time — long enough for it to become instinct again."
+    },
+    DT: {
+      strong: "You've made peace with something a lot of leaders never do: that your value isn't in doing everything yourself. You hand off real work, real visibility, and real trust — and your team grows because of it. That takes a kind of security that isn't common, especially under pressure to prove yourself. This is probably one of the quiet reasons your team stays engaged: they're not just executing your vision, they own pieces of it.",
+      developing: "You delegate — but there's a specific category of work you still hold onto a little too tightly, and you probably already know exactly what it is. Maybe it's the client relationship, the final polish, the thing “only you” can get exactly right. The feeling underneath isn't control for control's sake; it's more likely a quiet fear that letting go means a drop in quality, or that your value is tied to being indispensable. The irony is that holding on there is probably costing you the very thing you're protecting, because it's keeping someone else from growing into it. Pick one thing this month to hand off completely, mistakes and all.",
+      blindspot: "Right now, you are probably the bottleneck in your own organization — not because you want to be, but because some part of you still equates being needed with being valuable. The feeling driving this is exhaustion wearing the costume of responsibility: you tell yourself it's faster to just do it, but what you're really describing is a system where nothing moves without you touching it. This isn't sustainable, and it isn't only costing you rest — it's quietly signaling to your team that you don't fully trust them, whether or not that's what you mean. The shift starts small: one decision, one project, one meeting you don't attend, handed over completely, with real consequences attached. That's how trust gets built — not talked about."
+    }
+  };
+
+  var OVERALL_COPY = {
+    strong: "You lead with a level of clarity most people spend years trying to reach. Your instincts, your regulation, and your trust in others are largely aligned, which means your team experiences you as steady, present, and someone worth following even when things get hard. Where you're not perfect, you likely already sense it — read on for the specifics.",
+    developing: "You're a capable, well-intentioned leader with one or two specific gaps quietly limiting your impact — not from a lack of care, but from blind spots that are easy to miss from the inside. The good news: these are the most fixable kind of gap. You don't need a personality transplant, you need better information and a few deliberate habits. Here's exactly where to look.",
+    blindspot: "This result might sting a little, and that's okay — it means it landed. Somewhere along the way, the gap between how you see yourself and how you're experienced by others grew wider than you'd like, likely under the weight of real pressure, not bad intentions. That gap is closable. It starts with getting curious instead of defensive about what's below, one dimension at a time."
+  };
+
+  /* ============================================================
+   * STATE
+   * ========================================================== */
+  var state = {
+    screen: "intro",   // intro | quiz | lead | results
+    qIndex: 0,
+    answers: new Array(QUESTIONS.length).fill(null),
+    lead: { name: "", email: "", role: "" },
+    leadErrors: {}
+  };
+
+  var root = document.getElementById("root");
+
+  function notifyHeight() {
+    try {
+      window.parent.postMessage({ type: "nn-assessment-resize", height: document.body.scrollHeight }, "*");
+    } catch (e) { /* no-op: not embedded, or cross-origin restriction */ }
+  }
+
+  function render() {
+    var html = "";
+    if (state.screen === "intro") html = renderIntro();
+    else if (state.screen === "quiz") html = renderQuiz();
+    else if (state.screen === "lead") html = renderLead();
+    else if (state.screen === "results") html = renderResults();
+    root.innerHTML = html;
+    attachHandlers();
+    window.scrollTo(0, 0);
+    requestAnimationFrame(notifyHeight);
+  }
+
+  /* ============================================================
+   * SCREEN: INTRO
+   * ========================================================== */
+  function renderIntro() {
+    return (
+      '<div class="brand"><div class="mark">' + esc(BRAND_NAME) + '</div><div class="tagline">' + esc(TAGLINE) + '</div></div>' +
+      '<div class="card">' +
+        '<h1>The Leadership Blind Spots Assessment</h1>' +
+        '<p>Every leader has a gap between how they see themselves and how their team actually experiences them. This assessment maps four of the places that gap tends to hide: self-awareness, emotional regulation, empathy &amp; listening, and delegation &amp; trust.</p>' +
+        '<p>20 quick questions. About 5 minutes. No right answers — just an honest mirror.</p>' +
+        '<button class="btn btn-primary" data-action="start">Start the Assessment</button>' +
+        '<p class="muted center" style="margin-top:14px;">Your answers are private and only used to build your personal results.</p>' +
+      '</div>'
+    );
+  }
+
+  /* ============================================================
+   * SCREEN: QUIZ
+   * ========================================================== */
+  function renderQuiz() {
+    var i = state.qIndex;
+    var q = QUESTIONS[i];
+    var dimName = dimByKey(q.dim).name;
+    var pct = Math.round((i / QUESTIONS.length) * 100);
+    var selected = state.answers[i];
+
+    var optionsHtml = SCALE.map(function (opt) {
+      var isSel = selected === opt.v;
+      return '<button type="button" class="option' + (isSel ? ' selected' : '') + '" data-action="answer" data-value="' + opt.v + '">' +
+        '<span class="dot"></span><span>' + esc(opt.label) + '</span>' +
+      '</button>';
+    }).join("");
+
+    return (
+      '<div class="brand"><div class="mark">' + esc(BRAND_NAME) + '</div></div>' +
+      '<div class="card">' +
+        '<div class="progress-wrap">' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+          '<div class="progress-label"><span>Question ' + (i + 1) + ' of ' + QUESTIONS.length + '</span><span>' + pct + '%</span></div>' +
+        '</div>' +
+        '<div class="q-dim-tag">' + esc(dimName) + '</div>' +
+        '<div class="q-text">' + esc(q.text) + '</div>' +
+        '<div class="options">' + optionsHtml + '</div>' +
+        '<div class="nav-row">' +
+          (i > 0 ? '<button class="btn btn-ghost" data-action="back">Back</button>' : '') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  /* ============================================================
+   * SCREEN: LEAD CAPTURE
+   * ========================================================== */
+  function renderLead() {
+    var errs = state.leadErrors;
+    return (
+      '<div class="brand"><div class="mark">' + esc(BRAND_NAME) + '</div></div>' +
+      '<div class="card">' +
+        '<h1>Almost there.</h1>' +
+        '<p>Your results are ready. Tell us where to show them.</p>' +
+        '<form data-form="lead" novalidate>' +
+          '<div class="field' + (errs.name ? ' invalid' : '') + '">' +
+            '<label for="nn-name">First name</label>' +
+            '<input id="nn-name" name="name" type="text" autocomplete="given-name" value="' + escAttr(state.lead.name) + '" placeholder="Jordan" />' +
+            '<div class="err">Please enter your name.</div>' +
+          '</div>' +
+          '<div class="field' + (errs.email ? ' invalid' : '') + '">' +
+            '<label for="nn-email">Email address</label>' +
+            '<input id="nn-email" name="email" type="email" autocomplete="email" value="' + escAttr(state.lead.email) + '" placeholder="you@company.com" />' +
+            '<div class="err">Please enter a valid email address.</div>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="nn-role">Role <span class="muted">(optional)</span></label>' +
+            '<input id="nn-role" name="role" type="text" autocomplete="organization-title" value="' + escAttr(state.lead.role) + '" placeholder="VP of Operations" />' +
+          '</div>' +
+          '<button type="submit" class="btn btn-primary">Show My Results</button>' +
+        '</form>' +
+        '<p class="muted center" style="margin-top:14px;">No spam — just your report, and occasional leadership insights from Nakel. Unsubscribe anytime.</p>' +
+      '</div>'
+    );
+  }
+
+  /* ============================================================
+   * SCREEN: RESULTS
+   * ========================================================== */
+  function computeScores() {
+    var sums = { SA: 0, ER: 0, EL: 0, DT: 0 };
+    QUESTIONS.forEach(function (q, i) {
+      var raw = state.answers[i] || 3;
+      var val = q.reverse ? (6 - raw) : raw;
+      sums[q.dim] += val;
+    });
+    var scores = {};
+    Object.keys(sums).forEach(function (k) {
+      scores[k] = Math.round(((sums[k] - 5) / 20) * 100);
+    });
+    var overall = Math.round((scores.SA + scores.ER + scores.EL + scores.DT) / 4);
+    return { scores: scores, overall: overall };
+  }
+
+  function renderResults() {
+    var r = computeScores();
+    var overallTier = tierFor(r.overall);
+    var firstName = (state.lead.name || "").trim().split(/\s+/)[0] || "there";
+
+    var barChart = renderBarChart(r.scores);
+    var radarChart = renderRadarChart(r.scores);
+
+    var dimBlocks = DIMENSIONS.map(function (d) {
+      var score = r.scores[d.key];
+      var tier = tierFor(score);
+      var tm = TIER_META[tier];
+      return (
+        '<div class="dim-block">' +
+          '<div class="dim-head">' +
+            '<h2>' + esc(d.name) + '</h2>' +
+            '<span class="dim-score">' + score + ' / 100</span>' +
+          '</div>' +
+          '<div style="margin-bottom:10px;"><span class="tier-badge"><span class="swatch" style="background:' + tm.color + ';"></span>' + tm.label + '</span></div>' +
+          '<p>' + esc(RESULT_COPY[d.key][tier]) + '</p>' +
+        '</div>'
+      );
+    }).join("");
+
+    return (
+      '<div class="brand"><div class="mark">' + esc(BRAND_NAME) + '</div><div class="tagline">' + esc(TAGLINE) + '</div></div>' +
+      '<div class="card">' +
+        '<p class="muted no-print" style="margin-bottom:2px;">' + esc(firstName) + ', here’s your leadership mirror.</p>' +
+        '<h1 style="margin-bottom:2px;">Your Leadership Clarity Score</h1>' +
+        '<div class="hero-score">' + r.overall + '</div>' +
+        '<div style="margin-bottom:14px;"><span class="tier-badge"><span class="swatch" style="background:' + TIER_META[overallTier].color + ';"></span>' + TIER_META[overallTier].label + ' overall</span></div>' +
+        '<p>' + esc(OVERALL_COPY[overallTier]) + '</p>' +
+
+        '<div class="section-title">Your Profile</div>' +
+        '<div class="charts-row">' +
+          '<div class="chart-box"><div class="chart-title">Score by dimension</div>' + barChart + '</div>' +
+          '<div class="chart-box"><div class="chart-title">Shape of your leadership</div>' + radarChart + '</div>' +
+        '</div>' +
+
+        '<div class="section-title">What Each Score Means</div>' +
+        dimBlocks +
+
+        '<div class="cta-block no-print">' +
+          '<p>Want help turning this into a plan? A single conversation can show you exactly where to start.</p>' +
+          '<a class="btn btn-primary" style="text-decoration:none;" href="' + escAttr(CTA_URL) + '" target="_blank" rel="noopener noreferrer">Book a Clarity Call with Nakel</a>' +
+        '</div>' +
+
+        '<div class="foot-note no-print">' +
+          '<button class="btn btn-ghost" data-action="restart">Retake the Assessment</button>' +
+          ' &nbsp; ' +
+          '<button class="btn btn-ghost" data-action="print">Save / Print Results</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  /* ---------- Bar chart (SVG) ---------- */
+  function renderBarChart(scores) {
+    var w = 560, h = 230;
+    var padL = 30, padR = 10, padTop = 26, padBottom = 46;
+    var chartH = h - padTop - padBottom;
+    var chartW = w - padL - padR;
+    var n = DIMENSIONS.length;
+    var slot = chartW / n;
+    var barW = 28;
+    var baselineY = padTop + chartH;
+
+    var gridLines = [0, 25, 50, 75, 100].map(function (v) {
+      var y = baselineY - (v / 100) * chartH;
+      return '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="var(--gridline)" stroke-width="1" />' +
+        '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10.5" fill="var(--text-muted)">' + v + '</text>';
+    }).join("");
+
+    var bars = DIMENSIONS.map(function (d, i) {
+      var score = scores[d.key];
+      var tier = tierFor(score);
+      var color = "var(--status-" + (tier === "blindspot" ? "critical" : (tier === "developing" ? "warning" : "good")) + ")";
+      var barH = Math.max(2, (score / 100) * chartH);
+      var cx = padL + slot * i + slot / 2;
+      var x = cx - barW / 2;
+      var y = baselineY - barH;
+      var label = tier === "blindspot" ? "Blind Spot" : (tier === "developing" ? "Developing" : "Strong");
+      return (
+        '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="4" ry="4" fill="' + color + '" />' +
+        '<text x="' + cx + '" y="' + (y - 8) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)" class="bar-value-fig">' + score + '</text>' +
+        '<text x="' + cx + '" y="' + (baselineY + 17) + '" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-secondary)">' + esc(d.key) + '</text>' +
+        '<text x="' + cx + '" y="' + (baselineY + 31) + '" text-anchor="middle" font-size="9.5" fill="' + color + '">' + label + '</text>'
+      );
+    }).join("");
+
+    return (
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="Bar chart of scores by leadership dimension">' +
+        gridLines +
+        '<line x1="' + padL + '" y1="' + baselineY + '" x2="' + (w - padR) + '" y2="' + baselineY + '" stroke="var(--baseline)" stroke-width="1" />' +
+        bars +
+      '</svg>'
+    );
+  }
+
+  /* ---------- Radar chart (SVG) ---------- */
+  function renderRadarChart(scores) {
+    var w = 300, h = 300;
+    var cx = w / 2, cy = h / 2 + 6;
+    var maxR = 95;
+    var n = DIMENSIONS.length;
+
+    function pointAt(index, r) {
+      var angle = (-Math.PI / 2) + (index * (2 * Math.PI / n));
+      return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+    }
+
+    var rings = [25, 50, 75, 100].map(function (level) {
+      var pts = DIMENSIONS.map(function (d, i) {
+        var p = pointAt(i, (level / 100) * maxR);
+        return p.x + "," + p.y;
+      }).join(" ");
+      return '<polygon points="' + pts + '" fill="none" stroke="var(--gridline)" stroke-width="1" />';
+    }).join("");
+
+    var axes = DIMENSIONS.map(function (d, i) {
+      var p = pointAt(i, maxR);
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x + '" y2="' + p.y + '" stroke="var(--baseline)" stroke-width="1" />';
+    }).join("");
+
+    var dataPts = DIMENSIONS.map(function (d, i) {
+      return pointAt(i, (scores[d.key] / 100) * maxR);
+    });
+    var dataPolygon = dataPts.map(function (p) { return p.x + "," + p.y; }).join(" ");
+
+    var dots = DIMENSIONS.map(function (d, i) {
+      var p = dataPts[i];
+      return '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="var(--data-blue)" stroke="var(--surface-2)" stroke-width="2" />';
+    }).join("");
+
+    var labels = DIMENSIONS.map(function (d, i) {
+      var p = pointAt(i, maxR + 22);
+      var anchor = "middle";
+      if (p.x > cx + 5) anchor = "start";
+      else if (p.x < cx - 5) anchor = "end";
+      var dy = p.y < cy ? -2 : (p.y > cy ? 10 : 4);
+      return '<text x="' + p.x + '" y="' + (p.y + dy) + '" text-anchor="' + anchor + '" font-size="11" font-weight="600" fill="var(--text-secondary)">' + esc(d.key) + '</text>' +
+        '<text x="' + p.x + '" y="' + (p.y + dy + 13) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="700" fill="var(--text-primary)">' + scores[d.key] + '</text>';
+    }).join("");
+
+    return (
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="Radar chart of the four leadership dimensions">' +
+        rings + axes +
+        '<polygon points="' + dataPolygon + '" fill="var(--data-blue)" fill-opacity="0.14" stroke="var(--data-blue)" stroke-width="2" />' +
+        dots + labels +
+      '</svg>'
+    );
+  }
+
+  /* ============================================================
+   * EVENT HANDLING
+   * ========================================================== */
+  function attachHandlers() {
+    var startBtn = root.querySelector('[data-action="start"]');
+    if (startBtn) startBtn.addEventListener("click", function () {
+      state.screen = "quiz";
+      state.qIndex = 0;
+      render();
+    });
+
+    var backBtn = root.querySelector('[data-action="back"]');
+    if (backBtn) backBtn.addEventListener("click", function () {
+      state.qIndex = Math.max(0, state.qIndex - 1);
+      render();
+    });
+
+    var answerBtns = root.querySelectorAll('[data-action="answer"]');
+    answerBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var val = parseInt(btn.getAttribute("data-value"), 10);
+        state.answers[state.qIndex] = val;
+        setTimeout(function () {
+          if (state.qIndex < QUESTIONS.length - 1) {
+            state.qIndex += 1;
+            render();
+          } else {
+            state.screen = "lead";
+            render();
+          }
+        }, 180);
+        render();
+      });
+    });
+
+    var leadForm = root.querySelector('[data-form="lead"]');
+    if (leadForm) leadForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = leadForm.querySelector('[name="name"]').value.trim();
+      var email = leadForm.querySelector('[name="email"]').value.trim();
+      var role = leadForm.querySelector('[name="role"]').value.trim();
+      var errors = {};
+      if (!name) errors.name = true;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = true;
+
+      state.lead = { name: name, email: email, role: role };
+      state.leadErrors = errors;
+
+      if (Object.keys(errors).length > 0) {
+        render();
+        return;
+      }
+
+      saveLead(state.lead);
+      state.screen = "results";
+      render();
+    });
+
+    var restartBtn = root.querySelector('[data-action="restart"]');
+    if (restartBtn) restartBtn.addEventListener("click", function () {
+      state.screen = "intro";
+      state.qIndex = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      render();
+    });
+
+    var printBtn = root.querySelector('[data-action="print"]');
+    if (printBtn) printBtn.addEventListener("click", function () {
+      window.print();
+    });
+  }
+
+  function saveLead(lead) {
+    var payload = {
+      name: lead.name,
+      email: lead.email,
+      role: lead.role,
+      timestamp: new Date().toISOString(),
+      scores: computeScores()
+    };
+    try {
+      var existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      existing.push(payload);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+    } catch (e) { /* localStorage unavailable (e.g. sandboxed iframe) */ }
+
+    if (LEAD_WEBHOOK_URL) {
+      try {
+        fetch(LEAD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      } catch (e) { /* no-op */ }
+    }
+  }
+
+  /* ============================================================
+   * HELPERS
+   * ========================================================== */
+  function dimByKey(key) {
+    for (var i = 0; i < DIMENSIONS.length; i++) if (DIMENSIONS[i].key === key) return DIMENSIONS[i];
+    return null;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>]/g, function (c) {
+      return c === "&" ? "&amp;" : (c === "<" ? "&lt;" : "&gt;");
+    });
+  }
+  function escAttr(s) {
+    return esc(s).replace(/"/g, "&quot;");
+  }
+
+  window.addEventListener("resize", notifyHeight);
+  render();
+})();
+</script>
+</body>
+</html>
