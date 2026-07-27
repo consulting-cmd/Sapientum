@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enroll / Contact | BIIM — Business Intelligence Institute of Management</title>
+  <meta name="description" content="Request enrollment information from BIIM admissions. Tell us which certificate program interests you and we'll follow up with next steps.">
+  <link rel="canonical" href="[BRACKETED: https://www.biim.education/enroll/]">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BIIM — Business Intelligence Institute of Management">
+  <meta property="og:title" content="Enroll / Contact | BIIM">
+  <meta property="og:description" content="Request enrollment information from BIIM admissions.">
+  <meta property="og:url" content="[BRACKETED: https://www.biim.education/enroll/]">
+  <meta property="og:image" content="[BRACKETED: https://www.biim.education/assets/images/og-enroll.jpg]">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/assets/images/favicon.ico">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">BIIM</span>
+        <span class="brand-full">Business Intelligence Institute of Management</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+        <span class="sr-only">Menu</span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/programs/">Programs</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/enroll/" aria-current="page">Enroll</a></li>
+        </ul>
+        <a class="btn btn-gold nav-cta" href="/enroll/">Request Info</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" style="padding-bottom: 3rem;">
+      <div class="container">
+        <p class="eyebrow">Enroll / Contact</p>
+        <h1>Let's find the right program for you.</h1>
+        <p class="lede">Tell us a little about yourself and what you're working on. Admissions typically responds within [BRACKETED: response time, e.g. 1–2 business days].</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col">
+        <div class="info-box">
+          <h2 style="margin-top:0;">Request Enrollment Info</h2>
+          <form id="enrollForm" novalidate>
+            <div class="form-field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label for="program">Program of Interest</label>
+              <select id="program" name="program" required>
+                <option value="" selected disabled>Select a program</option>
+                <option value="Decision Intelligence">Decision Intelligence</option>
+                <option value="Leadership Intelligence">Leadership Intelligence</option>
+                <option value="Self-Hypnosis for Leaders">Self-Hypnosis for Leaders</option>
+                <option value="NLP">NLP</option>
+                <option value="Not sure yet">Not sure yet — help me choose</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="message">Message <span class="hint">(optional)</span></label>
+              <textarea id="message" name="message" placeholder="Tell us about your goals, timeline, or any questions you have."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold btn-block">Send Enrollment Request</button>
+            <p class="form-status" id="enrollStatus" role="status" aria-live="polite"></p>
+            <p class="form-note">By submitting this form, you agree to be contacted by BIIM admissions regarding your inquiry. See our <a href="/privacy/" style="color:var(--navy); font-weight:600;">Privacy Policy</a>.</p>
+          </form>
+        </div>
+
+        <aside>
+          <h2>Other Ways to Reach Us</h2>
+          <div class="feature-list">
+            <div class="feature-item">
+              <span class="icon" aria-hidden="true">@</span>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:[BRACKETED]" data-contact-email>[BRACKETED: contact email]</a></p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="icon" aria-hidden="true">#</span>
+              <div>
+                <h4>Phone</h4>
+                <p>[BRACKETED: phone number, with country code for international students]</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="icon" aria-hidden="true">@</span>
+              <div>
+                <h4>Office</h4>
+                <p>[BRACKETED: full mailing address]<br>New York, NY</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-box" style="margin-top:2rem;">
+            <h3>Prefer to Register Directly?</h3>
+            <p style="color:var(--gray-600);">If you already know which certificate you want, you can go straight to registration.</p>
+            <a class="btn btn-outline-navy btn-block" href="/programs/">View Programs &amp; Register</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" style="font-size:1.4rem;">BIIM</span>
+        <p>Business Intelligence Institute of Management<br>[BRACKETED: full mailing address]</p>
+        <p>Authorized by the New York State Education Department. [BRACKETED: authorization / license number].</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/programs/">Programs</a></li>
+          <li><a href="/about/">About BIIM</a></li>
+          <li><a href="/enroll/">Enroll / Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:[BRACKETED]" data-contact-email>[BRACKETED: contact email]</a></li>
+          <li>[BRACKETED: phone number]</li>
+        </ul>
+        <div class="social-links">
+          <a href="[BRACKETED: LinkedIn URL]" aria-label="BIIM on LinkedIn">in</a>
+          <a href="[BRACKETED: Instagram URL]" aria-label="BIIM on Instagram">IG</a>
+          <a href="[BRACKETED: Facebook URL]" aria-label="BIIM on Facebook">FB</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Newsletter</h3>
+        <p>Program updates and enrollment deadlines, a few times a month.</p>
+        <form class="newsletter-form" id="newsletterFormFooter" novalidate>
+          <label class="sr-only" for="newsletterEmailFooter">Email address</label>
+          <input type="email" id="newsletterEmailFooter" name="email" placeholder="you@email.com" required>
+          <button type="submit" class="btn btn-gold">Subscribe</button>
+        </form>
+        <p class="form-status" id="newsletterStatusFooter" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Business Intelligence Institute of Management. All rights reserved.</p>
+      <ul class="legal-links">
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
